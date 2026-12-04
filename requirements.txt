@@ -1,0 +1,10 @@
+streamlit
+pandas
+numpy
+scipy
+scikit-learn
+xgboost
+plotly
+sdv
+# optional: only used to cross-check the framework's own quality metrics
+sdmetrics
