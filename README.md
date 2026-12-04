@@ -3,13 +3,12 @@
 ![Built with Streamlit](https://img.shields.io/badge/Built%20with-Streamlit-FF4B4B?logo=streamlit&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)
-![Research](https://img.shields.io/badge/Research-Synthetic%20Data-blueviolet)
 
-**An empirical framework for quantifying privacy risks and evaluating the analytical utility of synthetic tabular data using Conditional Tabular Generative Adversarial Networks (CTGAN).**
+**An empirical framework for evaluating the privacy risks and analytical utility of synthetic tabular data using Conditional Tabular Generative Adversarial Networks (CTGAN).**
 
 Developed as part of my **Master of Information Technology (MIT) dissertation at Miva Open University (2026).**
 
-> Synthetic data is often shared as if it were automatically safe. This framework challenges that assumption by evaluating two critical dimensions: how useful synthetic data is for analytical tasks and how much information it may reveal about the real records used to generate it.
+> Synthetic data is often treated as a safer alternative to sharing real-world records. But how safe is it, really? This project explores that question by evaluating two things together: how useful synthetic data remains for analytical tasks and how much information it may reveal about the original records used to generate it.
 
 ---
 
@@ -42,20 +41,20 @@ Developed as part of my **Master of Information Technology (MIT) dissertation at
 
 ## 1. Overview
 
-**Quantifying Privacy Risk in Synthetic Tabular Data** is a research-driven software framework developed to empirically investigate the privacy–utility trade-off in synthetic tabular data generation.
+**Quantifying Privacy Risk in Synthetic Tabular Data** is a research project that examines the privacy–utility trade-off in synthetic data generation.
 
-The framework uses Conditional Tabular Generative Adversarial Networks (CTGAN) to generate synthetic datasets and evaluates their performance across four principal dimensions:
+The framework uses Conditional Tabular Generative Adversarial Networks (CTGAN) to generate synthetic datasets and evaluates them across four main dimensions:
 
 1. Statistical Fidelity
 2. Data Quality
 3. Predictive Utility
 4. Privacy Risk
 
-It also implements a distance-based Membership Inference Attack (MIA) to investigate whether an adversary can determine if specific real records were included in the training dataset used to generate synthetic data.
+It also implements a distance-based Membership Inference Attack (MIA) to investigate whether an attacker can determine if particular real-world records were included in the training dataset used to generate synthetic data.
 
-Unlike approaches that assess synthetic data exclusively through statistical similarity, this framework integrates utility evaluation with empirical privacy testing.
+Rather than assuming that statistically similar synthetic data is automatically privacy-preserving, the framework examines both its analytical usefulness and its potential to reveal information about the original training records.
 
-The application also incorporates reference generators, confidence intervals, reproducibility controls, and an automated release decision mechanism.
+To make the evaluation more meaningful, the framework includes reference generators, confidence intervals, reproducibility controls and a release decision mechanism.
 
 ### Project Information
 
@@ -73,13 +72,11 @@ The application also incorporates reference generators, confidence intervals, re
 | Institution | Miva Open University |
 | Year | 2026 |
 
----
-
 ## 2. Research Motivation
 
-Organisations increasingly adopt synthetic data as an alternative to sharing sensitive real-world datasets.
+Synthetic data is increasingly being used by organisations that need to share, analyse or develop machine learning models without directly distributing their original datasets.
 
-Synthetic data can support:
+It offers opportunities for:
 
 - Data sharing and collaboration.
 - Machine learning development.
@@ -88,58 +85,54 @@ Synthetic data can support:
 - Research and experimentation.
 - Privacy-conscious data access.
 
-However, synthetic data is not automatically privacy-preserving.
+However, generating synthetic data does not automatically eliminate privacy risks.
 
-Generative models may memorise information from their training datasets, potentially allowing an attacker to infer whether particular records were included in the original training data.
+A generative model may retain information about the records used during training. In some cases, an attacker may be able to infer whether a particular record was part of the original training dataset.
 
-This introduces an important research problem involving two competing objectives.
+This creates an important challenge: **how do we preserve the usefulness of synthetic data without exposing the individuals represented in the original dataset?**
 
-### Data Utility
+The challenge involves two competing objectives.
 
-Does the synthetic dataset preserve the statistical properties, relationships, and predictive usefulness of the original dataset?
+**Data Utility**
 
-### Data Privacy
+Does the synthetic dataset retain the statistical properties, relationships and predictive usefulness of the original data?
 
-Can an adversary infer sensitive information about individuals whose records were used to train the generative model?
+**Data Privacy**
 
-These objectives can conflict.
+Can an attacker infer whether particular records were included in the training data used to build the generative model?
 
-A generator that memorises its training records may achieve high utility while exposing sensitive information. Conversely, a generator that produces data independently of the original dataset may provide stronger privacy but little analytical value.
+These objectives do not always move in the same direction.
 
-Therefore, evaluating only statistical fidelity or only privacy risk can produce misleading conclusions.
+A generator that memorises its training records may produce highly similar synthetic data but expose sensitive information. On the other hand, a generator that produces data independently of the original dataset may offer stronger privacy but provide little analytical value.
 
-This project addresses the problem by developing an empirical framework that evaluates both dimensions using consistent evaluation procedures and reference generators.
-
----
+This project investigates that trade-off through an empirical evaluation framework that measures both dimensions using consistent evaluation procedures and reference generators.
 
 ## 3. Project Objectives
 
-The primary objective is to develop and evaluate a framework for quantifying privacy risks in synthetic tabular data while measuring its analytical utility.
+The main objective is to develop and evaluate a framework for quantifying privacy risks in synthetic tabular data while measuring its analytical utility.
 
 The specific objectives are to:
 
 1. Generate synthetic tabular datasets using CTGAN.
-2. Evaluate the statistical fidelity of synthetic data against original datasets.
+2. Evaluate the statistical fidelity of synthetic data against the original datasets.
 3. Assess data quality through column distributions and relationships.
 4. Measure predictive utility using machine learning models trained on real and synthetic datasets.
-5. Implement a distance-based membership inference attack to investigate potential training-data leakage.
-6. Quantify privacy risks using attack advantage, confidence intervals, DCR, and NNDR.
+5. Implement a distance-based Membership Inference Attack to investigate potential training-data leakage.
+6. Quantify privacy risks using Attack Advantage, confidence intervals, DCR and NNDR.
 7. Establish reference generators representing different privacy and utility behaviours.
 8. Develop a composite evaluation mechanism for assessing the privacy–utility trade-off.
 9. Introduce a release decision rule based on independent utility and privacy requirements.
-10. Generate reproducible evaluation reports containing experimental settings, methodology, software versions, and results.
-
----
+10. Generate reproducible evaluation reports containing experimental settings, methodology, software versions and results.
 
 ## 4. Key Features
 
-The framework provides an end-to-end environment for evaluating synthetic tabular data.
+The framework brings synthetic data generation, quality assessment, predictive evaluation and privacy testing into one application.
 
 ### Synthetic Data Generation
 
-- Generate synthetic datasets using CTGAN.
+- Generate synthetic tabular datasets using CTGAN.
 - Configure model training parameters.
-- Support external synthetic dataset uploads.
+- Support externally generated synthetic datasets.
 - Preserve training configurations and random seeds.
 - Record training loss curves and software versions.
 
@@ -161,22 +154,22 @@ The framework provides an end-to-end environment for evaluating synthetic tabula
 
 ### Privacy Risk Evaluation
 
-- Implement membership inference attacks.
-- Calculate Gower distance.
+- Implement Membership Inference Attacks.
+- Calculate Gower Distance.
 - Measure Distance to Closest Record (DCR).
 - Measure Nearest Neighbour Distance Ratio (NNDR).
-- Calculate attack advantage.
+- Calculate Attack Advantage.
 - Generate ROC curves and confusion matrices.
 - Estimate confidence intervals using bootstrap resampling.
 
 ### Reference Generator Evaluation
 
-The framework evaluates reference generators to establish comparison points.
+The framework includes reference generators to help put the evaluation results into context.
 
 These include:
 
-- Independent Marginals: A reference generator representing independent sampling without learning relationships between variables.
-- Member Copies: A reference generator that reproduces training members.
+- **Independent Marginals:** A reference generator that independently samples column values without learning relationships between variables.
+- **Member Copies:** A reference generator that reproduces training members.
 
 ### Reporting and Reproducibility
 
@@ -187,19 +180,17 @@ These include:
 - Automated evaluation reports.
 - Dashboard-based release decisions.
 
----
-
 ## 5. Evaluation Framework
 
-The framework evaluates synthetic data across four principal dimensions.
+The framework evaluates synthetic data across four main dimensions.
 
 ### 5.1 Statistical Fidelity
 
 **Research question:** Do the statistical distributions of synthetic data resemble those of the original dataset?
 
-Statistical fidelity evaluates how closely the generated data approximates the original data at the individual-column level.
+Statistical fidelity examines how closely the generated data represents the original data at the individual-column level.
 
-The framework uses:
+The framework uses the following metrics:
 
 | Metric | Purpose |
 |---|---|
@@ -212,9 +203,9 @@ The statistical fidelity score combines:
 
 - One minus the KS statistic.
 - One minus the normalised Wasserstein distance.
-- One minus the total variation distance for categorical columns.
+- One minus the Total Variation Distance for categorical columns.
 
-Chi-square p-values are displayed separately and are not treated as fidelity scores.
+Chi-square p-values are displayed separately and are not used as fidelity scores.
 
 ### 5.2 Data Quality
 
@@ -231,7 +222,7 @@ Column Shapes measures the similarity between individual real and synthetic colu
 
 **B. Column Pair Trends**
 
-Column Pair Trends evaluates whether relationships between pairs of variables are preserved.
+Column Pair Trends examines whether relationships between pairs of variables are preserved in the synthetic dataset.
 
 - Numerical–numerical pairs: Correlation similarity.
 - Pairs involving categorical columns: Contingency similarity.
@@ -242,9 +233,9 @@ The framework calculates these measures directly and reports results for individ
 
 **Research question:** Can models trained on synthetic data perform similarly to models trained on real data?
 
-Predictive utility uses a Train-on-Real versus Train-on-Synthetic evaluation approach.
+Predictive utility is evaluated using a Train-on-Real versus Train-on-Synthetic approach.
 
-Two model training scenarios are compared:
+Two training scenarios are compared:
 
 1. Train a machine learning model using the original real dataset.
 2. Train an equivalent model using the synthetic dataset.
@@ -268,7 +259,7 @@ The evaluation is repeated using the configured number of repetitions.
 
 **Research question:** Can an attacker determine whether a particular real record was used to train the synthetic data generator?
 
-Privacy evaluation incorporates:
+The privacy evaluation incorporates:
 
 - Membership Inference Attack (MIA).
 - Attack Advantage.
@@ -280,13 +271,13 @@ Privacy evaluation incorporates:
 - Exact Match Rate.
 - Bootstrap Confidence Intervals.
 
-These measurements provide complementary evidence about potential information leakage.
-
----
+Together, these measurements provide different perspectives on potential information leakage.
 
 ## 6. Privacy Risk Assessment
 
-The framework uses a distance-based privacy evaluation approach.
+A central part of this project is examining how closely synthetic records resemble the original training records and whether those similarities can be used to infer membership.
+
+The framework uses several complementary privacy metrics.
 
 ### 6.1 Distance to Closest Record (DCR)
 
@@ -319,7 +310,7 @@ Where:
 - TPR = True Positive Rate.
 - FPR = False Positive Rate.
 
-Attack advantage measures how much better the attacker performs than random guessing under this metric.
+Attack Advantage measures the difference between the attacker's true positive rate and false positive rate.
 
 ### 6.5 Privacy Preservation Score
 
@@ -327,7 +318,7 @@ The framework calculates:
 
 `Privacy Preservation Score = 1 − max(0, Attack Advantage)`
 
-The resulting score is bounded between 0 and 1 when the attack advantage is within its theoretical range.
+The resulting score is bounded between 0 and 1 for the attack advantage values considered by the framework.
 
 ### 6.6 Privacy Risk Classification
 
@@ -337,15 +328,13 @@ The resulting score is bounded between 0 and 1 when the attack advantage is with
 | MODERATE | 0.05 to below 0.20 |
 | HIGH | 0.20 or higher |
 
-These thresholds are conventions adopted for this empirical study. They are not universal privacy standards.
-
----
+These thresholds are conventions adopted for this empirical study. They should not be interpreted as universal privacy standards.
 
 ## 7. Membership Inference Attack Methodology
 
 The framework implements a distance-based Membership Inference Attack (MIA).
 
-The attack is designed as an interpretable decision rule rather than a separately trained inference model.
+The attack uses an interpretable decision rule rather than a separately trained inference model.
 
 ### Step 1: Dataset Splitting
 
@@ -354,13 +343,13 @@ The original dataset is divided into two groups:
 - **Members:** Records used to train the synthetic data generator.
 - **Non-members:** Records held out and never used to train the generator.
 
-Identical rows are kept on the same side of the split to prevent identical records from appearing in both groups.
+Identical rows are kept on the same side of the split. This prevents an identical record from appearing in both groups and being incorrectly treated as a non-member.
 
 ### Step 2: Distance Calculation
 
-For each real record, the framework identifies its nearest synthetic record using Gower distance.
+For each real record, the framework identifies its nearest synthetic record using Gower Distance.
 
-Gower distance supports mixed numerical and categorical data.
+Gower Distance supports datasets containing both numerical and categorical variables.
 
 The contributions are calculated as follows:
 
@@ -387,12 +376,12 @@ A record closer to the synthetic dataset receives a higher score and is consider
 
 ### Step 4: Threshold Calibration
 
-The framework divides the records into two subsets.
+The records are divided into two subsets:
 
 - One half is used to select the threshold that maximises `TPR − FPR`.
 - The remaining half is reserved for evaluating the attack.
 
-This prevents the evaluation subset from being used to select the attack threshold.
+This separation prevents the evaluation subset from being used to select the attack threshold.
 
 ### Step 5: Attack Evaluation
 
@@ -409,19 +398,17 @@ The framework calculates:
 
 ### Step 6: Bootstrap Confidence Intervals
 
-Bootstrap resampling is used to estimate a 95% confidence interval for attack advantage.
+Bootstrap resampling is used to estimate a 95% confidence interval for Attack Advantage.
 
 The report also indicates whether the observed attack performance is statistically distinguishable from guessing.
 
 ### Step 7: Privacy Risk Classification
 
-The resulting attack advantage is interpreted using the configured LOW, MODERATE, and HIGH risk thresholds.
-
----
+The resulting Attack Advantage is interpreted using the configured LOW, MODERATE and HIGH risk thresholds.
 
 ## 8. Technology Stack
 
-The project combines machine learning, statistical evaluation, privacy assessment, and interactive application development.
+The project brings together machine learning, statistical analysis, privacy evaluation and interactive application development.
 
 | Category | Technologies |
 |---|---|
@@ -435,14 +422,14 @@ The project combines machine learning, statistical evaluation, privacy assessmen
 | Data Processing | Pandas, NumPy |
 | Visualisation | Matplotlib, Plotly |
 | Privacy Evaluation | Gower Distance, Membership Inference Attack |
-| Testing | Python unittest / project test modules |
+| Testing | Python test modules |
 | Development Environment | Jupyter Notebook, Visual Studio Code |
 | Version Control | Git and GitHub |
 
-### Important Resources
+### Technical Resources
 
 - [CTGAN Official Repository](https://github.com/sdv-dev/CTGAN)
-- [CTGAN Research Paper](https://proceedings.neurips.cc/paper_files/paper/2019/hash/254ed7d2de3b23ab10936522dd547b78-Abstract.html)
+- [CTGAN Research Paper – NeurIPS 2019](https://proceedings.neurips.cc/paper_files/paper/2019/hash/254ed7d2de3b23ab10936522dd547b78-Abstract.html)
 - [SDMetrics Documentation](https://docs.sdv.dev/sdmetrics)
 - [SDMetrics Quality Metrics](https://docs.sdv.dev/sdmetrics/data-metrics/quality)
 - [Scikit-learn Documentation](https://scikit-learn.org/stable/)
@@ -456,7 +443,7 @@ The project combines machine learning, statistical evaluation, privacy assessmen
 
 ### Prerequisites
 
-Before installing the application, ensure that you have:
+Before running the application, make sure you have:
 
 - Python 3.10 or newer.
 - Git.
@@ -503,11 +490,11 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Open the local URL displayed in your terminal to access the application.
+Once the application starts, open the local URL displayed in your terminal.
 
 ### 9.5 Optional Dependency
 
-SDMetrics is optional and is used to cross-check the framework's internally implemented quality metrics.
+SDMetrics is optional. It is used to cross-check the framework's internally implemented quality metrics against the library's evaluation results.
 
 Install it using:
 
@@ -515,9 +502,7 @@ Install it using:
 pip install sdmetrics
 ```
 
-Official installation guide:
-
-https://docs.sdv.dev/sdmetrics/getting-started/installation
+For installation guidance, see the [official SDMetrics documentation](https://docs.sdv.dev/sdmetrics).
 
 ### Data and Runtime Directories
 
@@ -533,19 +518,19 @@ The following directories are created during runtime and excluded through Git ig
 
 ## 10. Application Workflow
 
-The application is organised into sequential pages, from dataset upload to evaluation report generation.
+The application follows a sequence of steps, starting with the original dataset and ending with a complete evaluation report.
 
-| Page | Functionality | Behaviour and Safeguards |
+| Page | What You Do | Behaviour and Safeguards |
 |---|---|---|
-| Home | Displays project overview and workflow progress. | Status is read from saved files and remains accurate after browser refreshes. |
+| Home | Review project information and workflow progress. | Status is read from saved files and remains accurate after browser refreshes. |
 | 1. Upload | Upload a CSV dataset. | A new upload clears results associated with an earlier dataset. Navigating between pages does not erase saved work. |
 | 2. Preprocessing | Configure categorical columns and missing-value treatment. | Automatic suggestions display their underlying rules. Data changes are recorded in a preprocessing log. Additional missing-value markers, such as `?`, are applied only when specified. |
-| 3. Train CTGAN | Configure epochs, batch size, embedding size, and holdout settings. | The holdout split and seed are saved. Batch size is validated. Model settings, training loss curves, and library versions are recorded. |
+| 3. Train CTGAN | Configure epochs, batch size, embedding size and holdout settings. | The holdout split and seed are saved. Batch size is validated. Model settings, training loss curves and library versions are recorded. |
 | 4. Generate | Generate synthetic data using CTGAN or upload an external synthetic CSV. | Reproducibility checks evaluate whether the same seed produces the same data on the current machine. Uploaded files are schema-checked, and their privacy-test split is labelled as a proxy. |
 | 5. Utility | Select a prediction target and execute utility evaluation. | Column-level and column-pair results are displayed. Models are tested on held-out records, model settings are disclosed, and reference generators are evaluated alongside the synthetic data. |
-| 6. Privacy | Execute the membership inference attack. | Displays distance histograms, ROC curve, confusion matrix, DCR, NNDR, member/non-member comparisons, and reference-generator results. |
+| 6. Privacy | Execute the membership inference attack. | Displays distance histograms, ROC curve, confusion matrix, DCR, NNDR, member/non-member comparisons and reference-generator results. |
 | 7. Dashboard | Review evaluation outcomes and the release decision. | Prevents combining results calculated from different synthetic datasets. Missing results are never silently replaced with zero. |
-| 8. Report | Download the complete evaluation report. | Reports are generated from saved results and include methodology, settings, software versions, and experimental findings. |
+| 8. Report | Download the complete evaluation report. | Reports are generated from saved results and include methodology, settings, software versions and experimental findings. |
 
 ### Release Decision Rule
 
@@ -561,15 +546,15 @@ A high utility score cannot compensate for a failing privacy result.
 
 ## 11. Configuration and Experimental Settings
 
-The framework centralises thresholds, weights, and random seeds in:
+The framework keeps its thresholds, weights and random seeds in one central configuration file:
 
 `utils/config.py`
 
-Changes to configuration values are reflected in the application, exported report, and `docs/METHODOLOGY.md`.
+This makes it easier to manage the experimental settings and maintain consistency between the application, exported report and `docs/METHODOLOGY.md`.
 
 | Configuration | Default | Description |
 |---|---:|---|
-| `RANDOM_SEED` | 42 | Seed for data splitting, sampling, and resampling. |
+| `RANDOM_SEED` | 42 | Seed for data splitting, sampling and resampling. |
 | `MIA_CALIBRATION_FRACTION` | 0.50 | Fraction of records used only to select the attack threshold. |
 | `MIA_BOOTSTRAPS` | 1000 | Number of bootstrap resamples for confidence intervals. |
 | `CONFIDENCE_LEVEL` | 0.95 | Confidence interval level. |
@@ -591,7 +576,7 @@ If a utility component is skipped, its weight is removed and the remaining weigh
 
 ## 12. Understanding the Results
 
-The following table provides guidance for interpreting the principal evaluation outputs.
+The following table provides a guide to interpreting the principal evaluation outputs.
 
 | Evaluation Result | Healthy Indication | Warning Sign |
 |---|---|---|
@@ -611,9 +596,9 @@ Perfect prediction agreement is not expected, even from a strong generator. Mode
 
 ### 13.1 Framework Validation
 
-Before applying the framework to real datasets, its metrics and attack logic were tested using simulated datasets with known properties.
+Before applying the framework to real datasets, I tested its metrics and attack logic using simulated datasets with known properties.
 
-The validation experiments examined whether the framework could correctly distinguish between:
+The validation experiments examined whether the framework could distinguish between:
 
 - Synthetic data generated independently without training-data leakage.
 - Synthetic data that leaks training members.
@@ -629,11 +614,11 @@ The validation experiments examined whether the framework could correctly distin
 | Exact copies of members | Approximately 0.76, with a high exact-match rate. | HIGH |
 | Copies of held-out records (control) | 0; attack reversed, with AUC approximately 0.11. | LOW; no false alarm |
 
-These experiments demonstrate the framework's ability to distinguish different leakage scenarios under the tested conditions.
+These experiments provide evidence that the framework can distinguish different leakage scenarios under the tested conditions.
 
 ### 13.3 Reference Generator Comparison
 
-The framework evaluates two reference generators to establish lower and upper comparison points for selected evaluation measures.
+To make the results easier to interpret, the framework evaluates two reference generators that provide lower and upper comparison points for selected evaluation measures.
 
 | Evaluation Measure | Independent Marginals (Floor) | Member Copies (Ceiling) |
 |---|---:|---:|
@@ -646,24 +631,24 @@ In the end-to-end experiment, an honest generator achieved:
 - Column Pair Trends: 0.926.
 - Privacy Risk: LOW.
 
-Its Column Pair Trends score was between the independent-marginals and member-copy reference values.
+Its Column Pair Trends score fell between the independent-marginals and member-copy reference values.
 
 ### 13.4 Why the Evaluation Protocol Matters
 
-A generator that simply memorised its training data achieved:
+One of the validation experiments examined what happens when a generator memorises its training data.
+
+The generator achieved:
 
 - 0.892 predictive accuracy under random splits.
 - 0.833 predictive accuracy when evaluated on held-out records.
 
-This supports the use of held-out evaluation whenever a holdout is available.
+This difference shows why the evaluation protocol matters. Where a holdout is available, testing on records that the generator never saw provides a more meaningful assessment of predictive utility.
 
 ### 13.5 Validation Issues Identified and Corrected
 
-Testing the framework against data with known properties exposed implementation flaws that could have produced misleading results.
+Testing the framework against datasets with known properties also helped identify implementation issues that could have produced misleading results.
 
-The issues and corrections are documented in:
-
-[`docs/VALIDATION.md`](docs/VALIDATION.md)
+The issues and corrections are documented in [`docs/VALIDATION.md`](docs/VALIDATION.md).
 
 | Issue Identified | Effect Before Correction | Result After Correction |
 |---|---|---|
@@ -673,11 +658,11 @@ The issues and corrections are documented in:
 
 ### 13.6 Experiments on Adult and FIFA Datasets
 
-The framework was applied to the Adult and FIFA datasets.
+The framework was also applied to the Adult and FIFA datasets.
 
-The reported experimental values are taken from the application's exported reports so that the experiments can be reproduced using the documented workflow.
+The reported experimental values are taken from the application's exported reports. This allows the results to be examined and reproduced using the documented workflow.
 
-The following section explains how to reproduce the experiments and locate the corresponding evaluation results.
+The next section explains how to reproduce the experiments and where to find the corresponding evaluation results.
 
 ---
 
@@ -693,7 +678,7 @@ The experiments can be reproduced through the Streamlit application.
 4. Confirm the categorical columns.
 5. Select the missing-value treatment and apply preprocessing.
 6. Train CTGAN with the holdout enabled. The default holdout is 20%.
-7. Record the epochs, batch size, and embedding size. The random seed is saved.
+7. Record the epochs, batch size and embedding size. The random seed is saved.
 8. Generate synthetic data with the same number of rows as the original dataset.
 9. Navigate to the Utility page and select the prediction target.
 10. Execute the utility evaluation.
@@ -707,7 +692,7 @@ The experiments can be reproduced through the Streamlit application.
 | Reported Result | Application Location |
 |---|---|
 | Attack advantage and 95% confidence interval | Privacy page → Membership Inference Attack |
-| ROC-AUC, true positive rate, and false positive rate | Privacy page → Membership Inference Attack |
+| ROC-AUC, true positive rate and false positive rate | Privacy page → Membership Inference Attack |
 | Median DCR and NNDR for members and non-members | Privacy page → Record-Level Evidence |
 | Exact match rates | Privacy page → Record-Level Evidence |
 | Comparison against reference generators | Privacy page and Utility page → Reference Generators |
@@ -716,7 +701,7 @@ The experiments can be reproduced through the Streamlit application.
 | Statistical fidelity | Utility page |
 | Predictive utility | Utility page |
 | Release decision and framework score | Dashboard |
-| Complete experimental results, methodology, settings, and software versions | Downloaded evaluation report |
+| Complete experimental results, methodology, settings and software versions | Downloaded evaluation report |
 
 ### Comparing Training Configurations
 
@@ -733,7 +718,7 @@ To compare different training configurations, such as different epoch counts:
 
 ## 15. Testing
 
-The framework includes automated tests that validate its metrics against manually calculated answers.
+The framework includes automated tests that check its metrics against manually calculated answers.
 
 The tests cover:
 
@@ -750,7 +735,7 @@ The tests cover:
 
 ### 15.1 Running the Unit Tests
 
-Execute the following commands from the repository root.
+Run the following commands from the repository root.
 
 **Privacy Core Tests**
 
@@ -784,9 +769,9 @@ PYTHONPATH=. python tests/test_config_names.py
 
 ### 15.2 End-to-End Testing
 
-An end-to-end test runs the real application page scripts in sequence.
+An end-to-end test runs the application page scripts in sequence.
 
-Run it from an empty scratch folder because it writes `data/`, `models/`, and `results/`.
+Run it from an empty scratch folder because it writes `data/`, `models/` and `results/`.
 
 ```bash
 python path/to/repo/tests/e2e/run_all.py
@@ -794,17 +779,17 @@ python path/to/repo/tests/e2e/run_all.py
 
 ### 15.3 Testing Limitations
 
-Automated tests use stand-ins for CTGAN, XGBoost, SDMetrics, and Streamlit.
+The automated tests use stand-ins for CTGAN, XGBoost, SDMetrics and Streamlit.
 
-Consequently, real CTGAN training and actual Streamlit page rendering still require manual testing.
+This means that real CTGAN training and actual Streamlit page rendering still require manual testing.
 
-Installing SDMetrics enables an additional in-app cross-check between the framework's internally implemented quality scores and the library's scores.
+Installing SDMetrics enables an additional in-app cross-check between the framework's internally implemented quality scores and the library's evaluation results.
 
 ---
 
 ## 16. Project Structure
 
-The repository is organised into application pages, utility modules, testing modules, and research documentation.
+The repository is organised into application pages, utility modules, testing modules and research documentation.
 
 ```text
 ctgan-privacy-risk-framework/
@@ -855,13 +840,13 @@ ctgan-privacy-risk-framework/
 
 | Module | Responsibility |
 |---|---|
-| `app.py` | Application landing page, evaluation overview, and limitations. |
+| `app.py` | Application landing page, evaluation overview and limitations. |
 | `pages/` | Streamlit pages for the application workflow. |
-| `config.py` | Central configuration for thresholds, weights, seeds, and evaluation rules. |
-| `privacy_metrics.py` | Gower distance, DCR, NNDR, and membership inference attack. |
-| `quality_metrics.py` | Column Shapes, Column Pair Trends, and validity checks. |
-| `stat_metrics.py` | KS statistic, normalised Wasserstein distance, and total variation distance. |
-| `ml_utility.py` | Train-on-real versus train-on-synthetic evaluation and model agreement. |
+| `config.py` | Central configuration for thresholds, weights, seeds and evaluation rules. |
+| `privacy_metrics.py` | Gower Distance, DCR, NNDR and Membership Inference Attack. |
+| `quality_metrics.py` | Column Shapes, Column Pair Trends and validity checks. |
+| `stat_metrics.py` | KS statistic, normalised Wasserstein distance and Total Variation Distance. |
+| `ml_utility.py` | Train-on-Real versus Train-on-Synthetic evaluation and model agreement. |
 | `utility_engine.py` | Shared evaluation pipeline for synthetic datasets. |
 | `baselines.py` | Independent-marginals and member-copy reference generators. |
 | `models.py` | Predictive model definitions. |
@@ -871,24 +856,24 @@ ctgan-privacy-risk-framework/
 | `state.py` | Application session restoration. |
 | `storage.py` | Saved-result management. |
 | `tests/` | Unit tests and end-to-end testing. |
-| `docs/METHODOLOGY.md` | Evaluation methodology, formulas, and implementation rules. |
-| `docs/VALIDATION.md` | Framework validation approach, findings, and corrections. |
+| `docs/METHODOLOGY.md` | Evaluation methodology, formulas and implementation rules. |
+| `docs/VALIDATION.md` | Framework validation approach, findings and corrections. |
 
 ---
 
 ## 17. Limitations
 
-The framework has several limitations that should be considered when interpreting its results.
+The framework provides an empirical approach to evaluating synthetic data, but its results should be interpreted within the scope of its methodology.
 
 ### 17.1 One Attack Family
 
-The framework evaluates distance-based membership inference only.
+The framework evaluates distance-based Membership Inference Attacks only.
 
 A LOW privacy-risk result does not prove protection against stronger or different attacks, including attribute inference.
 
 ### 17.2 Study-Specific Thresholds
 
-The privacy-risk thresholds, composite utility weights, and release decision gates are conventions adopted for this study.
+The privacy-risk thresholds, composite utility weights and release decision gates are conventions adopted for this study.
 
 They are explicit and configurable but should not be interpreted as universal privacy standards.
 
@@ -900,7 +885,7 @@ The composite utility score is therefore a summary measure rather than three ent
 
 ### 17.4 External Synthetic Generators
 
-When an externally generated synthetic dataset is uploaded, the original training set may be unknown.
+When an externally generated synthetic dataset is uploaded, its original training set may be unknown.
 
 The privacy evaluation uses a labelled reference split. Consequently, the result is comparative rather than a definitive measurement of the external generator's actual training-data leakage.
 
@@ -912,12 +897,12 @@ Without a holdout, random splits can make a memorising generator appear stronger
 
 ### 17.6 Record Cap
 
-To bound runtime, the membership inference attack uses at most:
+To keep runtime manageable, the membership inference attack uses at most:
 
 - 5,000 members.
 - 5,000 non-members.
 
-Records are selected using seeded random sampling, and the actual number used is printed.
+Records are selected using seeded random sampling, and the actual number used is reported.
 
 ### 17.7 CTGAN Interpretability
 
@@ -925,7 +910,7 @@ CTGAN's learned weights are not directly interpretable.
 
 The framework therefore evaluates the model through its generated outputs and comparisons against reference generators.
 
-Training settings, loss curves, and library versions are recorded.
+Training settings, loss curves and library versions are recorded.
 
 Training loss indicates training behaviour, not data quality or privacy.
 
@@ -939,24 +924,24 @@ Model agreement is informational and does not contribute to a composite score.
 
 ## 18. Research Contributions
 
-This project contributes an empirical approach to evaluating the privacy–utility trade-off in synthetic tabular data.
+This project brings together several aspects of synthetic data evaluation that are often examined separately.
 
-Its principal contributions include:
+Its main contributions include:
 
-1. **Integrated Privacy and Utility Evaluation:** A unified framework for examining statistical fidelity, data quality, predictive utility, and privacy risk.
+1. **Integrated Privacy and Utility Evaluation:** A unified framework for examining statistical fidelity, data quality, predictive utility and privacy risk.
 2. **Distance-Based Membership Inference:** An interpretable attack mechanism for evaluating potential training-data membership leakage.
 3. **Reference Generator Benchmarking:** Lower and upper reference points for interpreting selected privacy and utility results.
 4. **Empirical Framework Validation:** Testing against simulated datasets with known leakage characteristics to identify and correct misleading evaluation outcomes.
-5. **Reproducible Experimental Workflow:** Centralised configuration, saved experimental settings, software provenance, and downloadable reports.
+5. **Reproducible Experimental Workflow:** Centralised configuration, saved experimental settings, software provenance and downloadable reports.
 6. **Privacy-Aware Release Decision:** A decision mechanism that evaluates utility and privacy independently, preventing strong utility results from concealing poor privacy outcomes.
 
-The framework is intended to support research, experimentation, and further development in synthetic data evaluation and privacy-preserving AI.
+The broader aim is to contribute to ongoing research into synthetic data evaluation and the development of more trustworthy privacy-preserving AI systems.
 
 ---
 
 ## 19. References and Further Reading
 
-The following publications and resources provide the theoretical and technical foundations for the framework.
+The following publications and technical resources informed the framework's research direction and implementation.
 
 ### Synthetic Data Generation
 
@@ -966,7 +951,7 @@ The following publications and resources provide the theoretical and technical f
 
 Advances in Neural Information Processing Systems (NeurIPS 2019).
 
-- [Official NeurIPS Paper](https://proceedings.neurips.cc/paper_files/paper/2019/hash/254ed7d2de3b23ab10936522dd547b78-Abstract.html)
+- [Official NeurIPS Research Paper](https://proceedings.neurips.cc/paper_files/paper/2019/hash/254ed7d2de3b23ab10936522dd547b78-Abstract.html)
 - [CTGAN GitHub Repository](https://github.com/sdv-dev/CTGAN)
 
 **2. Patki, N., Wedge, R., & Veeramachaneni, K. (2016).**
@@ -975,7 +960,6 @@ Advances in Neural Information Processing Systems (NeurIPS 2019).
 
 IEEE International Conference on Data Science and Advanced Analytics (DSAA).
 
-- [DOI: 10.1109/DSAA.2016.49](https://doi.org/10.1109/DSAA.2016.49)
 - [SDV GitHub Repository](https://github.com/sdv-dev/SDV)
 
 ### Membership Inference and Privacy Attacks
@@ -986,8 +970,8 @@ IEEE International Conference on Data Science and Advanced Analytics (DSAA).
 
 IEEE Symposium on Security and Privacy.
 
-- [DOI: 10.1109/SP.2017.41](https://doi.org/10.1109/SP.2017.41)
-- [Research Paper](https://arxiv.org/abs/1610.05820)
+- [Research Paper – arXiv](https://arxiv.org/abs/1610.05820)
+- [IEEE DOI: 10.1109/SP.2017.41](https://doi.org/10.1109/SP.2017.41)
 
 **4. Yeom, S., Giacomelli, I., Fredrikson, M., & Jha, S. (2018).**
 
@@ -995,7 +979,7 @@ IEEE Symposium on Security and Privacy.
 
 IEEE Computer Security Foundations Symposium.
 
-- [DOI: 10.1109/CSF.2018.00027](https://doi.org/10.1109/CSF.2018.00027)
+- [IEEE DOI: 10.1109/CSF.2018.00027](https://doi.org/10.1109/CSF.2018.00027)
 
 **5. Hayes, J., Melis, L., Danezis, G., & De Cristofaro, E. (2019).**
 
@@ -1003,7 +987,7 @@ IEEE Computer Security Foundations Symposium.
 
 Proceedings on Privacy Enhancing Technologies (PoPETs).
 
-- [Official Publication](https://petsymposium.org/popets/2019/popets-2019-0008.php)
+- [Official PoPETs Publication](https://petsymposium.org/popets/2019/popets-2019-0008.php)
 - [DOI: 10.2478/popets-2019-0008](https://doi.org/10.2478/popets-2019-0008)
 
 **6. Stadler, T., Oprisanu, B., & Troncoso, C. (2022).**
@@ -1036,7 +1020,7 @@ UCI Machine Learning Repository.
 
 **9. FIFA Dataset**
 
-The FIFA player-performance dataset was also used in the project's experimental evaluation. Refer to the dataset source and version recorded in the corresponding experimental materials when reproducing the FIFA experiment.
+The FIFA player-performance dataset was also used in the project's experimental evaluation. The exact dataset source and version should be taken from the experimental materials used for the study.
 
 ### Technical Documentation
 
@@ -1056,13 +1040,13 @@ The FIFA player-performance dataset was also used in the project's experimental 
 
 Data Governance and Quality Analyst | Data Privacy | AI Governance | Synthetic Data Research
 
-**Academic Background**
+### Academic Background
 
 - Master of Information Technology (MIT) — Miva Open University.
 - Master of Information Management (MIM) — Ahmadu Bello University.
 - Bachelor of Engineering (B.Eng.) in Agricultural and Environmental Engineering — Federal University of Technology, Akure.
 
-**Research Interests**
+### Research Interests
 
 - Privacy-Preserving Artificial Intelligence.
 - Synthetic Data Generation and Evaluation.
@@ -1072,7 +1056,7 @@ Data Governance and Quality Analyst | Data Privacy | AI Governance | Synthetic D
 - Membership Inference Attacks.
 - Privacy–Utility Trade-offs.
 
-**Contact**
+### Contact
 
 - Email: [olabodekayodem@gmail.com](mailto:olabodekayodem@gmail.com)
 - GitHub: [OlabodeKayodem](https://github.com/OlabodeKayodem)
@@ -1082,7 +1066,7 @@ Data Governance and Quality Analyst | Data Privacy | AI Governance | Synthetic D
 
 ## 21. Citation
 
-If you use this framework in your research, academic work, or software development, please cite the dissertation and the associated software repository.
+If you use this framework in your research, academic work or software development, please cite the dissertation and the associated software repository.
 
 ### BibTeX Citation
 
@@ -1097,7 +1081,7 @@ If you use this framework in your research, academic work, or software developme
 }
 ```
 
-### Repository
+### Research Repository
 
 [https://github.com/OlabodeKayodem/ctgan-privacy-risk-framework](https://github.com/OlabodeKayodem/ctgan-privacy-risk-framework)
 
@@ -1107,5 +1091,5 @@ If you use this framework in your research, academic work, or software developme
 
 This project is released under the MIT License.
 
-The framework is intended for academic research, experimentation, and further development in synthetic data generation, privacy evaluation, and trustworthy AI.
+The framework is intended for academic research, experimentation and further development in synthetic data generation, privacy evaluation and trustworthy AI.
 
